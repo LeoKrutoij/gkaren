@@ -196,6 +196,23 @@
             display: block;
         }
 
+        /* DISCORD ВИДЖЕТ */
+        .discord-widget {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .discord-widget iframe {
+            border-radius: 12px;
+            display: block;
+            max-width: 100%;
+        }
+        body.devil-mode .discord-widget iframe {
+            filter: hue-rotate(-30deg) saturate(1.4) brightness(0.85);
+            border: 1px solid #660000;
+        }
+        
         /* ЛЕСТНИЦА ДЕМОНОВ */
         .ladder-wrap {
             max-width: 800px;
@@ -447,6 +464,20 @@
                 allowfullscreen></iframe>
         </div>
 
+        <div class="divider"></div>
+
+        <!-- ЛЮБИМЫЙ СЕРВЕР ГКАРЕНА -->
+        <h2 class="section-title">Любимый сервер Гкарена</h2>
+        <div class="discord-widget">
+            <iframe
+                src="https://discord.com/widget?id=1197575567990591548&theme=dark"
+                width="350"
+                height="500"
+                allowtransparency="true"
+                frameborder="0"
+                sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+        </div>
+        
     </div>
 </section>
 
