@@ -1,1 +1,1 @@
-![Гкарен](favicon.png)
+![ДЖИкарен](images/Gkarenvoice.png)
