@@ -143,10 +143,11 @@
         screamSound.currentTime = 0;
         screamSound.play().catch(() => {});
 
-        setTimeout(() => {
+        // Скример висит ровно столько, сколько длится mp3
+        screamSound.addEventListener("ended", () => {
             scare.classList.remove("active");
             final.classList.add("active");
-        }, 1500);
+        }, { once: true });
     });
 </script>
 
