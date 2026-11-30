@@ -14,41 +14,23 @@
             overflow: hidden;
         }
 
-        /* ЭКРАН 1: ВИДЕО + КНОПКА PLAY */
+        /* ЭКРАН 1: ПЛЕЕР */
         #intro {
             position: fixed;
             inset: 0;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 24px;
             background: #000;
             z-index: 10;
             padding: 20px;
         }
         #intro video {
             max-width: 90vw;
-            max-height: 70vh;
+            max-height: 80vh;
             border-radius: 12px;
             background: #000;
             display: block;
-        }
-        #play-btn {
-            background: #ff2222;
-            color: #fff;
-            border: none;
-            padding: 16px 40px;
-            border-radius: 12px;
-            font-size: 1.2em;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 0 30px rgba(255, 34, 34, 0.5);
-        }
-        #play-btn:hover {
-            background: #ff4444;
-            transform: scale(1.05);
         }
 
         /* ЭКРАН 2: СКРИМЕР */
@@ -123,16 +105,15 @@
 </head>
 <body>
 
-<!-- ЭКРАН 1: ВИДЕО, ЗАПУСКАЕТ ПОЛЬЗОВАТЕЛЬ -->
+<!-- ЭКРАН 1: ПЛЕЕР, ЗАПУСКАЕТ ПОЛЬЗОВАТЕЛЬ -->
 <div id="intro">
-    <video id="intro-video" playsinline preload="auto"
-           src="../content/freesex-video.mp4"></video>
-    <button id="play-btn">▶ Смотреть</button>
+    <video id="intro-video" controls playsinline preload="auto"
+           src="../content/scream.mp4"></video>
 </div>
 
 <!-- ЭКРАН 2: СКРИМЕР -->
 <div id="scare">
-    <img src="../content/freesex-scare.jpg" alt="">
+    <img src="../content/scare-face.jpg" alt="">
 </div>
 
 <!-- ЭКРАН 3: ФИНАЛ -->
@@ -146,23 +127,13 @@
 <script>
     const intro = document.getElementById("intro");
     const video = document.getElementById("intro-video");
-    const playBtn = document.getElementById("play-btn");
     const scare = document.getElementById("scare");
     const final = document.getElementById("final");
 
     // Звук скримера
-    const screamSound = new Audio("../sfx/scream.mp3");
+    const screamSound = new Audio("../content/scream.mp3");
     screamSound.preload = "auto";
     screamSound.volume = 1;
-
-    // Пользователь сам жмёт Play — звук разрешён
-    playBtn.addEventListener("click", () => {
-        playBtn.style.display = "none";
-        video.controls = true;
-        video.muted = false;
-        video.volume = 1;
-        video.play().catch(() => {});
-    });
 
     // Когда видео закончилось — скример
     video.addEventListener("ended", () => {
