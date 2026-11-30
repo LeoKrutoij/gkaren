@@ -14,22 +14,41 @@
             overflow: hidden;
         }
 
-        /* ЭКРАН 1: ВИДЕО */
+        /* ЭКРАН 1: ВИДЕО + КНОПКА PLAY */
         #intro {
             position: fixed;
             inset: 0;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 24px;
             background: #000;
             z-index: 10;
+            padding: 20px;
         }
         #intro video {
-            max-width: 100vw;
-            max-height: 100vh;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            max-width: 90vw;
+            max-height: 70vh;
+            border-radius: 12px;
+            background: #000;
+            display: block;
+        }
+        #play-btn {
+            background: #ff2222;
+            color: #fff;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 0 30px rgba(255, 34, 34, 0.5);
+        }
+        #play-btn:hover {
+            background: #ff4444;
+            transform: scale(1.05);
         }
 
         /* ЭКРАН 2: СКРИМЕР */
@@ -44,14 +63,12 @@
             animation: shake 0.08s infinite;
         }
         #scare.active { display: flex; }
-
         #scare img {
             width: 100vw;
             height: 100vh;
             object-fit: cover;
             filter: contrast(1.4) saturate(1.6);
         }
-
         @keyframes shake {
             0%   { transform: translate(0, 0) rotate(0deg); }
             25%  { transform: translate(-6px, 4px) rotate(-0.5deg); }
@@ -75,7 +92,6 @@
             padding: 20px;
         }
         #final.active { display: flex; }
-
         #final h1 {
             font-size: 2.2em;
             color: #ff2222;
@@ -99,7 +115,6 @@
             transition: 0.2s;
         }
         #final a:hover { background: #4752c4; }
-
         #final img {
             max-width: 200px;
             border-radius: 12px;
@@ -108,15 +123,16 @@
 </head>
 <body>
 
-<!-- ЭКРАН 1: ВИДЕО -->
+<!-- ЭКРАН 1: ВИДЕО, ЗАПУСКАЕТ ПОЛЬЗОВАТЕЛЬ -->
 <div id="intro">
-    <video id="intro-video" autoplay muted playsinline
-           src="../content/scream.mp4"></video>
+    <video id="intro-video" playsinline preload="auto"
+           src="../content/freesex-video.mp4"></video>
+    <button id="play-btn">▶ Смотреть</button>
 </div>
 
 <!-- ЭКРАН 2: СКРИМЕР -->
 <div id="scare">
-    <img src="../content/scare-face.jpg" alt="">
+    <img src="../content/freesex-scare.jpg" alt="">
 </div>
 
 <!-- ЭКРАН 3: ФИНАЛ -->
@@ -130,6 +146,7 @@
 <script>
     const intro = document.getElementById("intro");
     const video = document.getElementById("intro-video");
+    const playBtn = document.getElementById("play-btn");
     const scare = document.getElementById("scare");
     const final = document.getElementById("final");
 
@@ -138,34 +155,28 @@
     screamSound.preload = "auto";
     screamSound.volume = 1;
 
-    // Когда видео закончилось — запускаем скример
+    // Пользователь сам жмёт Play — звук разрешён
+    playBtn.addEventListener("click", () => {
+        playBtn.style.display = "none";
+        video.controls = true;
+        video.muted = false;
+        video.volume = 1;
+        video.play().catch(() => {});
+    });
+
+    // Когда видео закончилось — скример
     video.addEventListener("ended", () => {
         intro.style.display = "none";
         scare.classList.add("active");
 
-        // Пытаемся включить звук (сработает, т.к. было взаимодействие — autoplay muted)
         screamSound.currentTime = 0;
         screamSound.play().catch(() => {});
 
-        // Через 1.5 секунды показываем финал
         setTimeout(() => {
             scare.classList.remove("active");
             final.classList.add("active");
         }, 1500);
     });
-
-    // На случай, если видео не загрузилось — таймер-подстраховка
-    setTimeout(() => {
-        if (!video.ended && intro.style.display !== "none") {
-            intro.style.display = "none";
-            scare.classList.add("active");
-            screamSound.play().catch(() => {});
-            setTimeout(() => {
-                scare.classList.remove("active");
-                final.classList.add("active");
-            }, 1500);
-        }
-    }, 15000); // 15 секунд максимум на видео
 </script>
 
 </body>
