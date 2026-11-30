@@ -108,7 +108,7 @@
 <!-- ЭКРАН 1: ПЛЕЕР, ЗАПУСКАЕТ ПОЛЬЗОВАТЕЛЬ -->
 <div id="intro">
     <video id="intro-video" controls playsinline preload="auto"
-           src="../content/scream.mp4"></video>
+           src="../content/gkarenteaser.mp4"></video>
 </div>
 
 <!-- ЭКРАН 2: СКРИМЕР -->
@@ -135,8 +135,18 @@
     screamSound.preload = "auto";
     screamSound.volume = 1;
 
-    // Когда видео закончилось — скример
-    video.addEventListener("ended", () => {
+    let scareStarted = false;
+
+    // Через 5 секунд после начала воспроизведения — скример
+    video.addEventListener("timeupdate", () => {
+        if (!scareStarted && video.currentTime >= 5) {
+            scareStarted = true;
+            startScare();
+        }
+    });
+
+    function startScare() {
+        video.pause();
         intro.style.display = "none";
         scare.classList.add("active");
 
@@ -148,7 +158,7 @@
             scare.classList.remove("active");
             final.classList.add("active");
         }, { once: true });
-    });
+    }
 </script>
 
 </body>
