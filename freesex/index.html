@@ -3,16 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>freesex</title>
+    <title>Free sex with gkaren</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <!-- Open Graph (для красивого эмбеда в Discord) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gkaren.com/freesex">
+    <meta property="og:title" content="Free sex with gkaren">
+    <meta property="og:description" content="sex with gkaren">
+    <meta property="og:image" content="https://gkaren.com/freesex/imagegkaren.png">
+    <meta property="og:site_name" content="gkaren.com">
+
+    <!-- Twitter Card (на всякий случай) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free sex with gkaren">
+    <meta name="twitter:description" content="sex with gkaren">
+    <meta name="twitter:image" content="https://gkaren.com/freesex/imagegkaren.png">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Стили в стиле Discord-интерфейса со скриншота */
         html, body {
-            background: #000;
-            color: #fff;
-            font-family: Arial, sans-serif;
+            background: #313338; /* Тёмно-серый фон Discord */
+            color: #dbdee1;
+            font-family: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
             height: 100%;
             overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 50px;
         }
+
+        .discord-card {
+            display: flex;
+            flex-direction: column;
+            max-width: 600px;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .card-header {
+            font-size: 20px;
+            font-weight: 600;
+            color: #dbdee1;
+            margin-bottom: 12px;
+        }
+
+        .card-link {
+            font-size: 20px;
+            color: #00a8fc; /* Синий цвет ссылки в Discord */
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        .card-desc {
+            font-size: 16px;
+            color: #dbdee1;
+            margin-bottom: 16px;
+        }
+
+        .card-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* ========================================= */
+        /* ЭКРАНЫ ДЛЯ СКРИМЕРА (скрыты по умолчанию) */
+        /* ========================================= */
 
         /* ЭКРАН 1: ПЛЕЕР */
         #intro {
@@ -24,7 +91,9 @@
             background: #000;
             z-index: 10;
             padding: 20px;
+            display: none; /* Скрыто, пока не нажмут на ссылку */
         }
+        #intro.active { display: flex; }
         #intro video {
             max-width: 90vw;
             max-height: 80vh;
@@ -105,7 +174,17 @@
 </head>
 <body>
 
-<!-- ЭКРАН 1: ПЛЕЕР, ЗАПУСКАЕТ ПОЛЬЗОВАТЕЛЬ -->
+<!-- ТОТ САМЫЙ ИНТЕРФЕЙС СО СКРИНШОТА -->
+<div class="discord-card">
+    <div class="card-header">Free sex with gkaren</div>
+    <!-- Ссылка "sex", при клике на которую запустится видео -->
+    <a href="#" class="card-link" id="start-btn">sex</a>
+    <div class="card-desc">with gkaren</div>
+    <!-- Картинка из папки freesex -->
+    <img src="imagegkaren.png" alt="gkaren" class="card-image">
+</div>
+
+<!-- ЭКРАН 1: ПЛЕЕР -->
 <div id="intro">
     <video id="intro-video" controls playsinline preload="auto"
            src="../content/gkarenteaser.mp4"></video>
@@ -120,11 +199,12 @@
 <div id="final">
     <img src="../favicon.png" alt="Гкарен">
     <h1>БУ!</h1>
-    <p>Это была шутка 🙂<br>Никакого freesex тут нет — только Гкарен.</p>
-    <a href="https://gkaren.com/">← Вернуться на главную</a>
+    <p>Это была шутка 🙂<br>Никакого секса с гкареном тут нет trollface.</p>
+    <a href="https://gkaren.com/">← висит груша нельзя скушать</a>
 </div>
 
 <script>
+    const startBtn = document.getElementById("start-btn");
     const intro = document.getElementById("intro");
     const video = document.getElementById("intro-video");
     const scare = document.getElementById("scare");
@@ -137,6 +217,13 @@
 
     let scareStarted = false;
 
+    // Клик по ссылке "sex" запускает видео
+    startBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        intro.classList.add("active"); // Показываем плеер
+        video.play().catch(() => {});
+    });
+
     // Через 5 секунд после начала воспроизведения — скример
     video.addEventListener("timeupdate", () => {
         if (!scareStarted && video.currentTime >= 5) {
@@ -147,7 +234,7 @@
 
     function startScare() {
         video.pause();
-        intro.style.display = "none";
+        intro.classList.remove("active");
         scare.classList.add("active");
 
         screamSound.currentTime = 0;
