@@ -12,7 +12,7 @@
     <!-- МАГИЯ ДЛЯ ДИСКОРДА (Open Graph)            -->
     <!-- ========================================== -->
     <meta property="og:title" content="Free sex with gkaren">
-    <meta property="og:description" content="with gkaren">
+    <meta property="og:description" content="FREE DOWNLOAD">
     <meta property="og:url" content="https://gkaren.com/freesex">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="gkaren.com">
@@ -146,6 +146,23 @@
     const scare = document.getElementById("scare");
     const final = document.getElementById("final");
 
+    let audioUnlocked = false;
+
+    function unlockAudio() {
+        if (audioUnlocked) return;
+        
+        const silentAudio = new Audio();
+        silentAudio.muted = true;
+        
+        silentAudio.play().then(() => {
+            audioUnlocked = true;
+            silentAudio.pause();
+        }).catch(() => {});
+    }
+
+    document.addEventListener("touchstart", unlockAudio, { once: true });
+    document.addEventListener("click", unlockAudio, { once: true });
+    
     // Звук скримера
     const screamSound = new Audio("../content/scream.mp3");
     screamSound.preload = "auto";
