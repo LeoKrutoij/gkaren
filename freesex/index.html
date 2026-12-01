@@ -145,29 +145,27 @@
     const video = document.getElementById("intro-video");
     const scare = document.getElementById("scare");
     const final = document.getElementById("final");
-
+    
+    // Звук скримера — берём из HTML тега <audio>
+    const screamSound = document.getElementById("scream-audio");
+    screamSound.volume = 1;
+    
     let audioUnlocked = false;
-
+    
     function unlockAudio() {
         if (audioUnlocked) return;
-        
-        const silentAudio = new Audio();
-        silentAudio.muted = true;
-        
-        silentAudio.play().then(() => {
+        screamSound.muted = true;
+        screamSound.play().then(() => {
+            screamSound.pause();
+            screamSound.currentTime = 0;
+            screamSound.muted = false;
             audioUnlocked = true;
-            silentAudio.pause();
         }).catch(() => {});
     }
-
+    
     document.addEventListener("touchstart", unlockAudio, { once: true });
     document.addEventListener("click", unlockAudio, { once: true });
     
-    // Звук скримера
-    const screamSound = new Audio("../content/scream.mp3");
-    screamSound.preload = "auto";
-    screamSound.volume = 1;
-
     let scareStarted = false;
 
     // Через 5 секунд после начала воспроизведения — скример
@@ -193,6 +191,6 @@
         }, { once: true });
     }
 </script>
-
+<audio id="scream-audio" src="../content/scream.mp3" preload="auto"></audio>
 </body>
 </html>
