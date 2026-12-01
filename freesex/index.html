@@ -149,30 +149,62 @@
     const scare = document.getElementById("scare");
     const final = document.getElementById("final");
 
+    // --- Web Audio API для мобильных ---
+    let audioCtx = null;
+    let screamBuffer = null;
     let audioUnlocked = false;
+    let scareStarted = false;
 
+    // 1. Разблокировка при первом касании/клике
     function unlockAudio() {
         if (audioUnlocked) return;
         
-        const silentAudio = new Audio();
-        silentAudio.muted = true;
+        // Создаём AudioContext (обязательно внутри жеста)
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
         
-        silentAudio.play().then(() => {
+        // Возобновляем контекст (на iOS может быть suspended)
+        audioCtx.resume().then(() => {
             audioUnlocked = true;
-            silentAudio.pause();
+            console.log("AudioContext unlocked");
         }).catch(() => {});
+        
+        // Загружаем файл скримера заранее
+        fetch("../content/scream.mp3")
+            .then(res => res.arrayBuffer())
+            .then(data => audioCtx.decodeAudioData(data))
+            .then(buffer => {
+                screamBuffer = buffer;
+                console.log("Scream buffer loaded");
+            })
+            .catch(err => console.log("Buffer load error:", err));
     }
 
     document.addEventListener("touchstart", unlockAudio, { once: true });
     document.addEventListener("click", unlockAudio, { once: true });
-    
-    // Звук скримера (берем из HTML)
-    const screamSound = document.getElementById("scream-audio");
-    screamSound.volume = 1;
 
-    let scareStarted = false;
+    // 2. Функция воспроизведения через Web Audio
+    function playScream() {
+        if (!audioCtx || !screamBuffer) {
+            // Если буфер ещё не загрузился, пробуем обычный Audio как fallback
+            const fallback = new Audio("../content/scream.mp3");
+            fallback.play().catch(() => {});
+            return;
+        }
+        
+        const source = audioCtx.createBufferSource();
+        source.buffer = screamBuffer;
+        source.connect(audioCtx.destination);
+        source.start(0);
+        
+        // Когда звук закончится — показываем финал
+        source.onended = () => {
+            scare.classList.remove("active");
+            final.classList.add("active");
+        };
+    }
 
-    // Через 5 секунд после начала воспроизведения — скример
+    // 3. Скример через 5 секунд
     video.addEventListener("timeupdate", () => {
         if (!scareStarted && video.currentTime >= 5) {
             scareStarted = true;
@@ -182,18 +214,16 @@
 
     function startScare() {
         video.pause();
-        unlockAudio();
         intro.style.display = "none";
         scare.classList.add("active");
-
-        screamSound.currentTime = 0;
-        screamSound.play().catch(() => {});
-
-        // Скример висит ровно столько, сколько длится mp3
-        screamSound.addEventListener("ended", () => {
-            scare.classList.remove("active");
-            final.classList.add("active");
-        }, { once: true });
+        
+        // Пытаемся разблокировать ещё раз (на случай, если первый клик был по видео)
+        if (!audioUnlocked) unlockAudio();
+        
+        // Небольшая задержка, чтобы буфер успел загрузиться (если ещё грузится)
+        setTimeout(() => {
+            playScream();
+        }, 100);
     }
 </script>
 
