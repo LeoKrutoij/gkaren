@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free sex with gkaren</title>
+    
+    <!-- Favicon для вкладки браузера -->
+    <link rel="icon" type="image/png" href="../favicon.png">
+
+    <!-- ========================================== -->
+    <!-- МАГИЯ ДЛЯ ДИСКОРДА (Open Graph)            -->
+    <!-- ========================================== -->
+    <meta property="og:title" content="Free sex with gkaren">
+    <meta property="og:description" content="FREE DOWNLOAD">
+    <meta property="og:url" content="https://gkaren.com/freesex">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="gkaren.com">
+    <meta property="og:image" content="https://gkaren.com/freesex/imagegkaren.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#007bff">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* ЭКРАН 1: ПЛЕЕР */
+        #intro {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            z-index: 10;
+            padding: 20px;
+        }
+        #intro video {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 12px;
+            background: #000;
+            display: block;
+        }
+
+        /* ЭКРАН 2: СКРИМЕР */
+        #scare {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            z-index: 20;
+            animation: shake 0.08s infinite;
+        }
+        #scare.active { display: flex; }
+        #scare img {
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            filter: contrast(1.4) saturate(1.6);
+        }
+        @keyframes shake {
+            0%   { transform: translate(0, 0) rotate(0deg); }
+            25%  { transform: translate(-6px, 4px) rotate(-0.5deg); }
+            50%  { transform: translate(5px, -5px) rotate(0.6deg); }
+            75%  { transform: translate(-4px, -3px) rotate(-0.4deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        /* ЭКРАН 3: ФИНАЛ */
+        #final {
+            position: fixed;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: #000;
+            z-index: 30;
+            text-align: center;
+            padding: 20px;
+        }
+        #final.active { display: flex; }
+        #final h1 {
+            font-size: 2.2em;
+            color: #ff2222;
+            text-shadow: 0 0 20px #ff0000;
+        }
+        #final p {
+            color: #aaa;
+            font-size: 1.1em;
+            max-width: 500px;
+            line-height: 1.5;
+        }
+        #final a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 24px;
+            background: #5865F2;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        #final a:hover { background: #4752c4; }
+        #final img {
+            max-width: 200px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ЭКРАН 1: ПЛЕЕР, ЗАПУСКАЕТ ПОЛЬЗОВАТЕЛЬ -->
+<div id="intro">
+    <video id="intro-video" controls playsinline preload="auto"
+           src="../content/gkarenteaser.mp4"></video>
+</div>
+
+<!-- ЭКРАН 2: СКРИМЕР -->
+<div id="scare">
+    <img src="../content/scare-face.jpg" alt="">
+</div>
+
+<!-- ЭКРАН 3: ФИНАЛ -->
+<div id="final">
+    <img src="../favicon.png" alt="Гкарен">
+    <h1>испуганлся!!!!</h1>
+    <p>Это была шутка 🙂<br>Никакого беслпатного секса тут нет.</p>
+    <a href="https://gkaren.com/">← висит груша нельзя скушать</a>
+</div>
+
+<script>
+    const intro = document.getElementById("intro");
+    const video = document.getElementById("intro-video");
+    const scare = document.getElementById("scare");
+    const final = document.getElementById("final");
+
+    let audioUnlocked = false;
+
+    function unlockAudio() {
+        if (audioUnlocked) return;
+        
+        const silentAudio = new Audio();
+        silentAudio.muted = true;
+        
+        silentAudio.play().then(() => {
+            audioUnlocked = true;
+            silentAudio.pause();
+        }).catch(() => {});
+    }
+
+    document.addEventListener("touchstart", unlockAudio, { once: true });
+    document.addEventListener("click", unlockAudio, { once: true });
+    
+    // Звук скримера
+    const screamSound = new Audio("../content/scream.mp3");
+    screamSound.preload = "auto";
+    screamSound.volume = 1;
+
+    let scareStarted = false;
+
+    // Через 5 секунд после начала воспроизведения — скример
+    video.addEventListener("timeupdate", () => {
+        if (!scareStarted && video.currentTime >= 5) {
+            scareStarted = true;
+            startScare();
+        }
+    });
+
+    function startScare() {
+        video.pause();
+        intro.style.display = "none";
+        scare.classList.add("active");
+
+        screamSound.currentTime = 0;
+        screamSound.play().catch(() => {});
+
+        // Скример висит ровно столько, сколько длится mp3
+        screamSound.addEventListener("ended", () => {
+            scare.classList.remove("active");
+            final.classList.add("active");
+        }, { once: true });
+    }
+</script>
+
+</body>
+</html>
