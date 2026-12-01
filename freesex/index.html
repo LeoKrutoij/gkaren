@@ -121,6 +121,9 @@
 </head>
 <body>
 
+<!-- ТЕГ ДЛЯ ЗВУКА СКРИМЕРА -->
+<audio id="scream-audio" src="../content/scream.mp3" preload="auto"></audio>
+
 <!-- ЭКРАН 1: ПЛЕЕР, ЗАПУСКАЕТ ПОЛЬЗОВАТЕЛЬ -->
 <div id="intro">
     <video id="intro-video" controls playsinline preload="auto"
@@ -163,9 +166,8 @@
     document.addEventListener("touchstart", unlockAudio, { once: true });
     document.addEventListener("click", unlockAudio, { once: true });
     
-    // Звук скримера
-    const screamSound = new Audio("../content/scream.mp3");
-    screamSound.preload = "auto";
+    // Звук скримера (берем из HTML)
+    const screamSound = document.getElementById("scream-audio");
     screamSound.volume = 1;
 
     let scareStarted = false;
@@ -180,6 +182,7 @@
 
     function startScare() {
         video.pause();
+        unlockAudio();
         intro.style.display = "none";
         scare.classList.add("active");
 
